@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Eternal Ludra • Painting reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242133;background:#f8f8fb;font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+main{width:min(97%,1620px);margin:0 auto;padding:18px 10px 24px}header,.bar,.modes,.paging,.surface,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}h1,h2,p{margin:0}h1{font:normal clamp(27px,3vw,43px) Georgia,serif;letter-spacing:-.04em}h2{font:normal 25px/1.16 Georgia,serif;margin:3px 0 9px}
+small,.kicker{color:#6847a5;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+button,select,a{font:600 14px/1.3 'Segoe UI',system-ui,sans-serif;color:inherit}button,select{min-height:36px;border-radius:8px;cursor:pointer;border:1px solid #d6d3e2;background:white;padding:8px 13px}select{max-width:100%;padding-right:18px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #754ed1;outline-offset:3px}
+button:hover{border-color:#7450b6}button[aria-pressed=true]{background:#352350;color:white;border-color:#352350}
+button:disabled{opacity:.42;cursor:default}#files{min-width:220px}
+.frame{margin:17px 0 0;display:grid;grid-template-columns:1fr clamp(270px,23vw,370px);border:1px solid #dedbe7;border-radius:14px;overflow:hidden;background:#fff}
+aside{padding:23px;border-left:1px solid #e7e4ec}aside p{color:#544f61;line-height:1.55}.bar{padding:10px 14px;border-top:1px solid #e7e4ec;background:#fcfbfe}
+#stage{height:clamp(355px,56vh,870px);position:relative;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+#canvas{height:100%;width:100%;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+#canvas img{width:96%;height:96%;object-fit:contain;user-select:none;-webkit-user-drag:none}#stage[data-big=yes] #canvas{cursor:grab}#stage[data-big=yes] #canvas:active{cursor:grabbing}
+.viewer{min-width:0;display:flex;flex-direction:column}#stage{flex:1;min-height:clamp(355px,56vh,870px)}
+#pos,#size{font-size:13px;font-weight:600;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+#note{margin-top:16px;border-top:1px solid #e7e4ec;padding-top:13px;font-size:13px}#save{display:inline-block;margin-top:12px;color:#6645a7}
+#strip{display:flex;gap:9px;overflow-x:auto;padding:12px 3px 10px;scrollbar-color:#c3b9d8 transparent;scrollbar-width:thin}
+#strip button{flex:0 0 132px;display:grid;grid-template-rows:68px auto;align-content:space-between;gap:5px;text-align:left;overflow:hidden;padding:7px;line-height:1.2;font-size:12px;min-height:114px}
+#strip img{width:100%;height:68px;object-fit:contain}#strip button[aria-pressed=true]{background:#f2ecff;color:#583692;box-shadow:inset 0 0 0 1px #7044bc;border-color:#7044bc}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;margin:12px 0 6px}
+.pal span{border-radius:5px;height:26px;display:block;margin-bottom:4px}.pal div{font-weight:600;font-size:11px}.pal code{font:10.4px Consolas,monospace;color:#575164;display:block}
+footer,footer a{color:#635f71;font-size:12px}a{text-underline-offset:3px}footer{margin-top:12px}
+#bg{padding-right:4px;max-width:140px}#tag{margin-bottom:5px}.help{font-size:12px;color:#726887;padding-top:4px}
+@media(max-width:980px){.frame{grid-template-columns:1fr}aside{border-top:1px solid #e7e4ec;border-left:none;padding:17px}.pal{grid-template-columns:repeat(8,1fr)}#stage{min-height:48vh;max-height:70vh;flex:none;height:48vh}.help{display:none}}
+@media(max-width:640px){.paging,.modes{width:100%;justify-content:space-between}.modes button{flex:1;padding:6px 7px;font-size:13px}main{padding:10px 5px}#files{min-width:0;max-width:50vw;font-size:13px}#stage{min-height:36vh;height:39vh}.bar{padding:8px;gap:5px}.bar button{padding:6px 10px}.pal{grid-template-columns:repeat(4,1fr)}.frame{margin-top:10px}#bg{font-size:12px;max-width:94px}.surface{gap:4px}#size{min-width:37px}.paging button{padding:7px 10px}.modes{gap:5px}}
+[hidden]{display:none!important}
+#gate{max-width:min(90%,480px);margin:18vh auto;padding:32px;background:#fff;border:1px solid #dedbe7;border-radius:16px}
+#gate p{color:#544f61;margin-top:8px;overflow-wrap:anywhere}
+#gate button,#retry{margin-top:16px}
+#loading,#retry{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;padding:9px 16px;background:#fff;color:#352350;border-radius:8px}
+#stage{background:white}
+.frame,aside,.paging,.bar,.modes{min-width:0}
+@media(max-width:980px){.frame{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.paging{display:grid;grid-template-columns:38px auto minmax(0,1fr) 38px;gap:5px}#files{width:100%;max-width:100%}.paging button{padding:7px 0}.bar button{padding:6px 9px}}
+</style>
+<section id="gate" lang="nl"><div class="kicker">Aion 2</div><h1>Eternal Ludra</h1><p role="status" id="status">Galerij openen…</p><noscript>Schakel JavaScript in om de galerij te openen.</noscript><button id="again" hidden>Opnieuw proberen</button></section>
+<main hidden><header><div><div class="kicker">Aion 2 &nbsp; / &nbsp; Paint reference</div><h1>Eternal Ludra</h1></div>
+<div class="paging"><button id="prev" aria-label="Previous view">←</button><span id="pos"></span><select id="files" aria-label="Choose view"></select><button id="next" aria-label="Next view">→</button></div>
+<div class="modes"><button id="lit">Lit model</button><button id="base">Base colour</button></div></header>
+<div class="frame"><div class="viewer">
+<div id="stage"><span role="status" id="loading" hidden>Loading…</span><button hidden id="retry">Try loading this view again</button><div id="canvas"><img id="photo" alt="" draggable="false"></div></div>
+<div class="bar"><div class="surface"><button id="minus" aria-label="Zoom out">−</button><span id="size">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+<span class="help">Click a detail to zoom. Drag to move.</span>
+<select id="bg" aria-label="Background"><option value="#ffffff">White</option><option value="#b7b7b7">Mid grey</option><option value="#202024">Charcoal</option></select></div>
+</div>
+<aside><div class="kicker" id="tag"></div><h2 id="view"></h2><p id="guide"></p><p id="note"></p>
+<div id="palette" class="pal"></div><a id="save" download>Save this view ↓</a></aside></div>
+<div id="strip" aria-label="Views"></div>
+<footer><span>Game model and textures © NCSOFT &nbsp; · &nbsp; <a href="https://aion2.gg/database/models/mob-durbati-01-v01-279961545817915" target="_blank" rel="noopener noreferrer">View the 3D source on Aion2.gg</a></span><span>Colour samples are screen references. Compare dry paint in daylight.</span></footer>
+</main>
+<script src="gallery.js"></script>
+</html>
